@@ -1,0 +1,26 @@
+{
+  "name": "cache-miyc",
+  "description": "Cache Me If You Can – simple in-memory cache",
+  "version": "0.0.1",
+  "author": "Eduard Dopler <contact@eduard-dopler.de>",
+  "license": "MIT",
+  "type": "module",
+  "repository": "git://github.com/EduardDopler/cache-miyc.git",
+  "keywords": [
+    "node",
+    "browser",
+    "in-memory",
+    "cache",
+    "store",
+    "stale-while-revalidate"
+  ],
+  "exports": [
+    "./src/index.mjs"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "prettier": "~2.7.1"
+  }
+}
