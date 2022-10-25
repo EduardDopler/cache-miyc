@@ -1,4 +1,4 @@
-import { Cache } from "./Cache.js";
+import { Cache } from "./Cache.mjs";
 import { Logger } from "./Logger.mjs";
 
 const caches = new Map();
@@ -43,7 +43,7 @@ export function setGlobalLogEnabled(enable) {
 }
 
 /**
- * @param {Function} logFunction
+ * @param {LogFunction} logFunction
  */
 export function setGlobalLogFunction(logFunction) {
   logger.logFn = logFunction;

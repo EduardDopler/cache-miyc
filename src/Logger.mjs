@@ -1,3 +1,8 @@
+/**
+ * @callback LogFunction
+ * @param {string} message
+ */
+
 export class Logger {
   #enabled = true;
   #logFn = console.debug;
@@ -27,7 +32,7 @@ export class Logger {
   }
 
   /**
-   * @param {Function} logFn
+   * @param {LogFunction} logFn
    */
   set logFn(logFn) {
     if (!(logFn instanceof Function)) {

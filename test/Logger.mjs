@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Logger } from "../src/Logger.mjs";
+import { customLog } from "./test-utils.mjs";
 
 test("new Logger() succeeds", () => {
   assert.doesNotThrow(() => new Logger());
@@ -21,7 +22,7 @@ test("Logger.enabled getter/setter work correctly", () => {
 
 test("Logger works with custom log function", () => {
   const logger = new Logger();
-  const { log, logFn } = createCustomLog();
+  const { log, logFn } = customLog();
   logger.logFn = logFn;
 
   const message = "Dummy Log Message";
@@ -33,7 +34,7 @@ test("Logger works with custom log function", () => {
 
 test("Logger works with prefix", () => {
   const logger = new Logger();
-  const { log, logFn } = createCustomLog();
+  const { log, logFn } = customLog();
   logger.logFn = logFn;
 
   const prefix = "_CACHE_";
@@ -60,7 +61,7 @@ test("Logger throws TypeError if custom log function is not a function", () => {
 
 test("Logger doesn't log if it is not enabled", () => {
   const logger = new Logger();
-  const { log, logFn } = createCustomLog();
+  const { log, logFn } = customLog();
   logger.logFn = logFn;
 
   logger.enabled = false;
@@ -87,9 +88,3 @@ test("Logger returns current prefix correctly", () => {
   logger.prefix = prefix2;
   assert.equal(logger.prefix, prefix2);
 });
-
-function createCustomLog() {
-  const log = [];
-  const logFn = (message) => log.push(message);
-  return { log, logFn };
-}
