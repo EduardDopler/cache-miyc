@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-29
+
+First public release.
+
 ### Added
 
 - `Cache` class and `createCache()` with stale-while-revalidate semantics (`freshFor`, `maxAge`).
@@ -22,4 +26,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Injectable clock (`now`) and debug logging (`debug`, `name`, `logFn`).
 - Generated TypeScript declarations.
 
-[Unreleased]: https://github.com/EduardDopler/cache-miyc/commits/main
+[Unreleased]: https://github.com/EduardDopler/cache-miyc/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/EduardDopler/cache-miyc/releases/tag/v1.0.0

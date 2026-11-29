@@ -2,8 +2,6 @@
 
 **Cache Me If You Can.** A tiny, dependency-free in-memory cache with **stale-while-revalidate** semantics for Node.js and browsers.
 
-> **Status: pre-release.** Not published on npm yet.
-
 - **Stale-while-revalidate:** serve cached data instantly and refresh it in the background
 - **Async and sync:** resolvers may return promises; a synchronous API is available for codebases without async/await
 - **Request deduplication:** concurrent requests for the same key share one resolver call
