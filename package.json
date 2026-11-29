@@ -1,6 +1,6 @@
 {
   "name": "cache-miyc",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Cache Me If You Can – tiny, dependency-free in-memory cache with stale-while-revalidate, request deduplication and LRU eviction for Node.js and browsers",
   "author": "Eduard Dopler <contact@eduard-dopler.de>",
   "license": "MIT",

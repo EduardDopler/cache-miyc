@@ -5,6 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-29
+
+No changes to the library code.
+
+### Changed
+
+- Releases are now published from GitHub Actions via npm trusted publishing and include a provenance attestation, so you can verify that a release was built from this repository (`npm audit signatures`).
+
 ## [1.0.0] - 2026-11-29
 
 First public release.
@@ -26,5 +34,6 @@ First public release.
 - Injectable clock (`now`) and debug logging (`debug`, `name`, `logFn`).
 - Generated TypeScript declarations.
 
-[Unreleased]: https://github.com/EduardDopler/cache-miyc/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/EduardDopler/cache-miyc/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/EduardDopler/cache-miyc/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/EduardDopler/cache-miyc/releases/tag/v1.0.0
