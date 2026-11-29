@@ -10,7 +10,9 @@
 - **Cancellable:** resolvers get an `AbortSignal`, with an optional timeout
 - **No timers per entry:** expiry is checked lazily, and the optional sweep timer never keeps your process alive
 - **Temporal-ready:** durations can be given in milliseconds or as `Temporal.Duration`
-- **Zero dependencies**, ESM, TypeScript types included
+- **Tiny:** ~7 kB minified (< 3 kB gzipped), zero dependencies
+- **Tree-shakeable and side-effect free:** unused exports are dropped by your bundler, and importing the package without using it adds nothing
+- **ESM, TypeScript types included**
 
 ## Install
 
