@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Logger } from "../src/Logger.mjs";
-import { customLog } from "./test-utils.mjs";
+import { customLog } from "./helpers.mjs";
 
 test("new Logger() succeeds", () => {
   assert.doesNotThrow(() => new Logger());

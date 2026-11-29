@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>cache-miyc browser test</title>
+    <style>
+      body {
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+        margin: 2rem;
+      }
+      .pass {
+        color: #1a7f37;
+      }
+      .fail {
+        color: #cf222e;
+      }
+      .skip {
+        color: #6e7781;
+      }
+      pre {
+        margin: 0 0 0 1.5rem;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>cache-miyc browser test</h1>
+    <p id="env"></p>
+    <h2 id="summary">Running…</h2>
+    <ul id="results"></ul>
+    <script type="module" src="./smoke.mjs"></script>
+  </body>
+</html>

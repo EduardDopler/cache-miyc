@@ -8,6 +8,7 @@ pnpm-debug.log*
 
 node_modules
 *.local
+coverage/
 
 # Editor directories and files
 .vscode/*
@@ -19,3 +20,7 @@ node_modules
 *.njsproj
 *.sln
 *.sw?
+*.iml
+
+# Generated type declarations
+types/

@@ -1,26 +1,59 @@
 {
   "name": "cache-miyc",
-  "description": "Cache Me If You Can – simple in-memory cache",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "description": "Cache Me If You Can – tiny, dependency-free in-memory cache with stale-while-revalidate, request deduplication and LRU eviction for Node.js and browsers",
   "author": "Eduard Dopler <contact@eduard-dopler.de>",
   "license": "MIT",
   "type": "module",
-  "repository": "git://github.com/EduardDopler/cache-miyc.git",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EduardDopler/cache-miyc.git"
+  },
+  "homepage": "https://github.com/EduardDopler/cache-miyc#readme",
+  "bugs": {
+    "url": "https://github.com/EduardDopler/cache-miyc/issues"
+  },
   "keywords": [
-    "node",
-    "browser",
-    "in-memory",
     "cache",
-    "store",
-    "stale-while-revalidate"
+    "in-memory",
+    "stale-while-revalidate",
+    "swr",
+    "lru",
+    "memoize",
+    "deduplication",
+    "temporal",
+    "browser",
+    "node"
   ],
-  "exports": [
-    "./src/index.mjs"
+  "exports": {
+    ".": {
+      "types": "./types/index.d.mts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "types": "./types/index.d.mts",
+  "files": [
+    "src",
+    "types",
+    "CHANGELOG.md"
   ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "test": "node --test test/"
+    "build:types": "node -e \"require('fs').rmSync('types',{recursive:true,force:true})\" && tsc -p tsconfig.json --noEmit false --declaration --emitDeclarationOnly --rootDir src --outDir types",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepack": "npm run build:types",
+    "prepublishOnly": "npm run format:check && npm run typecheck && npm test",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "test:browser": "node test/browser/serve.mjs",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=95 --test-coverage-branches=90 \"test/**/*.test.mjs\"",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
-    "prettier": "~2.7.1"
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2"
   }
 }
