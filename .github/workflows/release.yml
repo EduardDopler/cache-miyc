@@ -1,0 +1,102 @@
+# Publishes a release when a version tag (e.g. v1.2.3) is pushed.
+#
+# Uses npm trusted publishing (OIDC): no npm token is stored in GitHub.
+# The package is *staged* on npm and only goes live after a maintainer
+# approves it with 2FA (npm stage approve <stage-id>, or on npmjs.com).
+# Provenance is generated automatically.
+#
+# Setup on npmjs.com (package Settings > Trusted publishing > GitHub Actions):
+#   Organization or user: EduardDopler
+#   Repository:           cache-miyc
+#   Workflow filename:    release.yml
+#   Environment name:     npm
+
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Stage on npm
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # required for npm trusted publishing (OIDC)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+          # Never use a dependency cache in release builds
+          package-manager-cache: false
+      - run: npm ci
+      - name: Check that the tag matches the package version
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+      - name: Build types
+        run: npm run build:types
+      - name: Check package contents
+        run: |
+          # Types were built above; skip lifecycle scripts so stdout is pure JSON
+          npm pack --dry-run --json --ignore-scripts > pack.json
+          node -e '
+            const data = require("./pack.json");
+            // npm <= 11 returns an array, npm 12 an object keyed by package name
+            const pack = Array.isArray(data) ? data[0] : Object.values(data)[0];
+            const files = pack.files.map((file) => file.path);
+            for (const required of ["src/index.mjs", "types/index.d.mts", "README.md", "LICENSE"]) {
+              if (!files.includes(required)) {
+                console.error(`::error::${required} is missing from the package`);
+                process.exit(1);
+              }
+            }
+            console.log(files.join("\n"));
+          '
+      - name: Stage for publishing
+        run: npm stage publish .
+
+  github-release:
+    name: GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # Everything between "## [<version>]" and the next "## [" heading
+          awk -v heading="## [$version]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error::No CHANGELOG.md entry for $version"
+            exit 1
+          fi
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md

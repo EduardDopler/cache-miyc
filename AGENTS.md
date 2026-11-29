@@ -67,7 +67,16 @@ The public API is documented in `README.md`.
 
 ## Git & releases
 
-- Commit messages follow **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`).
+- Commit messages follow **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`, `ci:`).
 - `CHANGELOG.md` follows Keep a Changelog.
 - Only `src/`, `types/`, `README.md`, `LICENSE` and `CHANGELOG.md` are published (`files` in `package.json`).
 - Never commit, push, publish to npm or push tags without explicit confirmation from the maintainer.
+- Dependabot (`.github/dependabot.yml`) proposes grouped weekly updates for dev dependencies and GitHub Actions, with a 7-day cooldown.
+
+### Release process
+
+1. Bump `version` in `package.json` (and `package-lock.json`, e.g. via `npm version <x.y.z> --no-git-tag-version`).
+2. Move the `[Unreleased]` entries in `CHANGELOG.md` to a new `## [x.y.z] - YYYY-MM-DD` section and update the links at the bottom.
+3. Commit, then tag and push: `git tag vX.Y.Z && git push origin main --tags`.
+4. `.github/workflows/release.yml` runs CI, checks that the tag matches the version, **stages** the package on npm via trusted publishing (no token, with provenance) and creates the GitHub release from the CHANGELOG entry.
+5. The maintainer approves the staged version with 2FA: `npm stage list cache-miyc`, then `npm stage approve <stage-id>` (or on npmjs.com). Only then is it public.
